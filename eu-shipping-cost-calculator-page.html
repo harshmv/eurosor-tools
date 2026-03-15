@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       SEO META — EU Shipping Cost Calculator
+       Primary keyword: "shipping to Europe cost per order"
+       Secondary: "cost of shipping from US to Europe",
+                  "EU fulfillment cost calculator",
+                  "DDU vs DDP shipping Europe"
+       Review and confirm with Rank Math on the WordPress page.
+       ============================================================ -->
+  <title>EU Shipping Cost Calculator — Compare International vs Local EU Fulfilment</title>
+  <meta name="description" content="Calculate exactly what you're paying per order to ship to EU customers versus the cost of local EU fulfilment. Free calculator for brands shipping from the US, India, UK, and beyond." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://eurosor.com/eu-shipping-cost-calculator/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="EU Shipping Cost Calculator — EuroSOR" />
+  <meta property="og:description" content="See your real per-order cost to ship into Europe versus local EU fulfilment. Takes 60 seconds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eurosor.com/eu-shipping-cost-calculator/" />
+
+  <!-- Structured Data: Tool page -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EU Shipping Cost Calculator",
+    "description": "Free calculator comparing international shipping costs to Europe versus local EU fulfilment costs per order and per month.",
+    "url": "https://eurosor.com/eu-shipping-cost-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "provider": {
+      "@type": "Organization",
+      "name": "EuroSOR",
+      "url": "https://eurosor.com"
+    }
+  }
+  </script>
+
+  <!-- FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does it cost to ship a parcel from the US to Europe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shipping a parcel from the US to an EU destination typically costs €18–€30 per order at standard courier rates for a 0.5–1.5 kg parcel, depending on the carrier, service level, and destination country. That compares to €5–€7 per order for the same delivery fulfilled from a local EU warehouse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is DDU shipping and why does it cause problems for EU customers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DDU (Delivered Duty Unpaid) means the buyer is responsible for paying import duty and VAT when the parcel arrives. For EU customers receiving shipments from outside the EU, this means an unexpected payment at the door before they can receive their order. It leads to high refusal rates, increased returns, and suppressed repeat purchase — particularly for orders under €150."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is DDP shipping and how does it improve EU conversion rates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DDP (Delivered Duty Paid) means all import duties and taxes are settled before delivery. The customer pays one price and receives their parcel with no additional charges. For EU e-commerce, DDP delivery from a local warehouse also delivers in 1–3 days rather than 10–18 days, which directly improves conversion and repeat purchase rates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an EU entity to sell to EU customers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do not need a registered EU company to sell to EU consumers, but you do need an EU-established responsible person under GPSR (General Product Safety Regulation) for most physical product categories. You also need a mechanism for collecting and remitting EU VAT. A Seller of Record arrangement like EuroSOR provides both without you setting up a legal entity in the EU."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a Seller of Record and how does it work for EU market entry?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Seller of Record (SOR) is a legally established entity that takes on the role of seller in a given market — handling VAT collection, invoicing, import compliance, and consumer law obligations. For brands entering the EU, an SOR like EuroSOR becomes the named seller on EU transactions, handling all local compliance requirements while the brand retains control of pricing, marketing, and customer relationships."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can I move from international shipping to local EU fulfilment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most brands onboarded by EuroSOR are shipping from a Netherlands fulfilment hub within 6–10 weeks of starting the process. The timeline covers VAT registration, responsible person setup, initial stock importation, and integration with the brand's existing Shopify, WooCommerce, or marketplace setup."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Tokens ── */
+    :root {
+      --navy:     #1F2A44;
+      --orange:   #FF7A1A;
+      --bg:       #F5F6F8;
+      --charcoal: #2C2F36;
+      --border:   #E6E8EC;
+      --green:    #22A06B;
+      --white:    #ffffff;
+      --text-muted: #6b7280;
+      --radius:   8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 4px rgba(31,42,68,.07);
+      --shadow-md: 0 4px 24px rgba(31,42,68,.10);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Page layout ── */
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    @media (max-width: 600px) {
+      .page-wrap { padding: 32px 16px 60px; }
+    }
+
+    /* ── Page hero ── */
+    .page-hero {
+      margin-bottom: 36px;
+    }
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+    .page-eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+    .page-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.18;
+      margin-bottom: 18px;
+      max-width: 720px;
+    }
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .page-intro {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #4a4f5c;
+      max-width: 660px;
+      margin-bottom: 20px;
+    }
+    .page-intro strong { color: var(--navy); font-weight: 600; }
+
+    /* Trust strip */
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 36px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .trust-item svg { flex-shrink: 0; }
+
+    /* ── CALCULATOR SHELL ── */
+    .calc-shell {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 56px;
+    }
+
+    /* ── Calculator Header ── */
+    .calc-header {
+      background: var(--navy);
+      padding: 36px 40px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .calc-header::after {
+      content: '';
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,122,26,.07);
+      pointer-events: none;
+    }
+    .calc-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .calc-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(20px, 3.5vw, 28px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+    .calc-header p {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .calc-progress {
+      margin-top: 22px;
+      background: rgba(255,255,255,.1);
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .calc-progress-fill {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 3px;
+      width: 33%;
+      transition: width .45s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Calculator Body ── */
+    .calc-body {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 36px 40px 40px;
+    }
+    @media (max-width: 560px) {
+      .calc-header { padding: 28px 20px 24px; }
+      .calc-body { padding: 24px 20px 28px; }
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    /* ── Input grid ── */
+    .input-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .input-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 580px) {
+      .input-grid-2,
+      .input-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 581px) and (max-width: 720px) {
+      .input-grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Field ── */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .field .hint {
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.4;
+    }
+    .field input,
+    .field select {
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--charcoal);
+      background: var(--white);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231F2A44' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(31,42,68,.08);
+    }
+    .field input::placeholder { color: #c4c9d4; }
+
+    /* ── Error ── */
+    .inline-error {
+      display: none;
+      font-size: 13px;
+      color: #c0422a;
+      padding: 10px 14px;
+      background: rgba(192,66,42,.06);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .btn-primary:hover {
+      background: #e56910;
+      box-shadow: 0 4px 16px rgba(255,122,26,.35);
+    }
+    .btn-primary:active { transform: scale(.98); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 13px 26px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, box-shadow .2s;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .btn-secondary:hover {
+      background: #162035;
+      box-shadow: 0 4px 14px rgba(31,42,68,.22);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    /* ── Results ── */
+    .results { display: none; }
+    .results.visible { display: block; animation: fadeUp .35s ease both; }
+
+    /* Saving banner */
+    .saving-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #253352 100%);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 500px) {
+      .saving-banner { grid-template-columns: 1fr; }
+      .saving-right { display: none; }
+    }
+    .saving-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 5px;
+    }
+    .saving-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(30px, 6vw, 44px);
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .saving-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+    }
+    .saving-right {
+      text-align: right;
+    }
+    .saving-stat {
+      font-size: 13px;
+      color: rgba(255,255,255,.6);
+      line-height: 2;
+    }
+    .saving-stat strong { color: var(--white); font-weight: 600; }
+
+    /* Comparison grid */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 0;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 540px) {
+      .comparison {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .vs-col { display: none; }
+    }
+
+    .scenario {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .scenario--current { background: #fafbfc; }
+    .scenario--eurosor {
+      border-color: var(--green);
+      background: linear-gradient(160deg, #f0faf5 0%, #ffffff 55%);
+    }
+
+    .scenario-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .scenario--current .scenario-badge { background: #eef0f3; color: #6b7280; }
+    .scenario--eurosor .scenario-badge { background: rgba(34,160,107,.12); color: var(--green); }
+
+    .scenario-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 18px;
+    }
+
+    .metric { margin-bottom: 15px; }
+    .metric-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+    .metric-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 27px;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .metric-value.bad  { color: #d04a2a; }
+    .metric-value.good { color: var(--green); }
+    .metric-value.sm   { font-size: 17px; }
+    .metric-sub { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .tag--warn { background: rgba(208,74,42,.10); color: #b33a1e; }
+    .tag--ok   { background: rgba(34,160,107,.10); color: #1a7a52; }
+    .tag--neutral { background: #eef0f3; color: #6b7280; }
+
+    /* VS column */
+    .vs-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vs-badge {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #9ca3af;
+      letter-spacing: .04em;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      font-size: 11px;
+      color: #b0b5bf;
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    /* ── Layer 2: Qualify ── */
+    .qualify { display: none; }
+    .qualify.visible { display: block; animation: fadeUp .3s ease both; }
+
+    .qualify-intro {
+      font-size: 14px;
+      color: var(--charcoal);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .radio-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: var(--white);
+      transition: border-color .18s, background .18s;
+      user-select: none;
+    }
+    .radio-option:hover { border-color: #c8ccd4; background: #fafbfc; }
+    .radio-option.selected { border-color: var(--navy); background: #f3f5fa; }
+    .radio-option input[type="radio"] {
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .radio-label { font-size: 14px; font-weight: 500; color: var(--charcoal); line-height: 1.4; }
+    .radio-sub   { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+
+    /* ── Layer 2: Diagnostic ── */
+    .diagnostic { display: none; }
+    .diagnostic.visible { display: block; animation: fadeUp .3s ease both; }
+
+    .diag-intro {
+      background: #f8f9fb;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+
+    .gap-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .gap {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 20px 58px;
+      background: var(--white);
+      position: relative;
+    }
+    .gap-icon {
+      position: absolute;
+      left: 18px; top: 20px;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .gap-icon--warn   { background: rgba(208,74,42,.10); }
+    .gap-icon--amber  { background: rgba(255,167,38,.10); }
+    .gap-icon--info   { background: rgba(31,42,68,.07); }
+    .gap-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .gap-body  { font-size: 13px; color: #5a5f6b; line-height: 1.65; }
+
+    /* ── CTA block ── */
+    .cta-block {
+      background: linear-gradient(135deg, var(--navy) 0%, #253352 100%);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      text-align: center;
+    }
+    @media (max-width: 540px) { .cta-block { padding: 28px 20px; } }
+    .cta-block h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(18px, 3.5vw, 24px);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .cta-block p {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      max-width: 440px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+    .cta-trust {
+      font-size: 12px;
+      color: rgba(255,255,255,.35);
+      margin-top: 12px;
+    }
+
+    /* ── FAQ Section ── */
+    .faq-section {
+      margin-top: 56px;
+    }
+    .faq-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .faq-section .faq-intro {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: color .18s;
+      line-height: 1.4;
+    }
+    .faq-q:hover { color: var(--orange); }
+    .faq-q.open  { color: var(--orange); }
+    .faq-icon {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .18s, transform .25s;
+    }
+    .faq-q.open .faq-icon {
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: rotate(45deg);
+    }
+    .faq-icon svg { transition: stroke .18s; }
+    .faq-q.open .faq-icon svg { stroke: white; }
+    .faq-a {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .3s cubic-bezier(.4,0,.2,1);
+    }
+    .faq-a.open { max-height: 400px; }
+    .faq-a-inner {
+      padding: 0 0 20px;
+      font-size: 14px;
+      color: #4a4f5c;
+      line-height: 1.75;
+    }
+    .faq-a-inner strong { color: var(--navy); font-weight: 600; }
+
+    /* ── Footer note ── */
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-brand {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .footer-brand span { color: var(--orange); }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .18s;
+    }
+    .footer-links a:hover { color: var(--navy); }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Page load animation */
+    .page-hero   { animation: fadeUp .5s ease both; }
+    .trust-strip { animation: fadeUp .5s .08s ease both; }
+    .calc-shell  { animation: fadeUp .5s .14s ease both; }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ── PAGE HERO ── -->
+  <div class="page-hero">
+    <div class="page-eyebrow">
+      <span class="page-eyebrow-dot"></span>
+      Free tool · EuroSOR
+    </div>
+    <h1>What does it <em>actually</em> cost to ship to EU customers?</h1>
+    <p class="page-intro">
+      If you're shipping orders to EU customers from your home market, you're almost certainly paying <strong>3–4× more per order</strong> than brands fulfilling locally — and your customers are waiting 2–3 weeks for delivery. This calculator shows you the real numbers in 60 seconds.
+    </p>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="7" cy="7" r="6.25" stroke="#22A06B" stroke-width="1.5"/>
+        <path d="M4.5 7l2 2 3-3.5" stroke="#22A06B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      No email required
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="7" cy="7" r="6.25" stroke="#22A06B" stroke-width="1.5"/>
+        <path d="M4.5 7l2 2 3-3.5" stroke="#22A06B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Results in 60 seconds
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="7" cy="7" r="6.25" stroke="#22A06B" stroke-width="1.5"/>
+        <path d="M4.5 7l2 2 3-3.5" stroke="#22A06B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Built by the founders of WareIQ (Y Combinator)
+    </div>
+  </div>
+
+  <!-- ── CALCULATOR ── -->
+  <div class="calc-shell">
+
+    <!-- Header -->
+    <div class="calc-header">
+      <div class="calc-eyebrow">Layer 1 of 2 — Your shipping cost breakdown</div>
+      <h2>EU Shipping Cost Calculator</h2>
+      <p>Enter your current order volume, origin country, and destination to see your real cost per order versus local EU fulfilment.</p>
+      <div class="calc-progress">
+        <div class="calc-progress-fill" id="calcProgress"></div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="calc-body">
+
+      <!-- LAYER 1 INPUTS -->
+      <div id="layer1">
+        <div class="section-label">Your current setup</div>
+
+        <div class="input-grid-2">
+          <div class="field">
+            <label for="inVolume">Monthly EU orders</label>
+            <span class="hint">How many orders ship to EU customers each month?</span>
+            <input type="number" id="inVolume" placeholder="e.g. 200" min="1" />
+          </div>
+          <div class="field">
+            <label for="inAOV">Average order value (€)</label>
+            <span class="hint">Average basket size in euros</span>
+            <input type="number" id="inAOV" placeholder="e.g. 65" min="1" />
+          </div>
+        </div>
+
+        <div class="input-grid-3">
+          <div class="field">
+            <label for="inOrigin">Shipping from</label>
+            <select id="inOrigin">
+              <option value="US" selected>United States</option>
+              <option value="IN">India</option>
+              <option value="GB">United Kingdom</option>
+              <option value="KR">South Korea</option>
+              <option value="CN">China</option>
+              <option value="AU">Australia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inDest">Primary EU market</label>
+            <select id="inDest">
+              <option value="DE">Germany</option>
+              <option value="NL">Netherlands</option>
+              <option value="FR">France</option>
+              <option value="IT">Italy</option>
+              <option value="ES">Spain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inWeight">Average parcel weight</label>
+            <select id="inWeight">
+              <option value="xs">Under 0.5 kg</option>
+              <option value="sm" selected>0.5 – 1.5 kg</option>
+              <option value="md">1.5 – 4 kg</option>
+              <option value="lg">4 kg and above</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-error" id="l1Error">Please fill in your monthly EU orders and average order value to calculate.</div>
+
+        <button class="btn-primary" onclick="doCalculate()">Calculate my shipping costs →</button>
+      </div>
+
+      <!-- LAYER 1 RESULTS -->
+      <div class="results" id="results">
+
+        <hr class="divider" />
+
+        <!-- Saving banner -->
+        <div class="saving-banner">
+          <div>
+            <div class="saving-eyebrow">Estimated monthly saving</div>
+            <div class="saving-amount" id="rSavingAmt">—</div>
+            <div class="saving-sub" id="rSavingSub">by switching to local EU fulfilment</div>
+          </div>
+          <div class="saving-right">
+            <div class="saving-stat" id="rSavingStats"></div>
+          </div>
+        </div>
+
+        <!-- Side by side -->
+        <div class="comparison">
+          <div class="scenario scenario--current">
+            <div class="scenario-badge">Current setup</div>
+            <div class="scenario-name" id="rCurName">Shipping from US</div>
+            <div class="metric">
+              <div class="metric-label">Cost per order</div>
+              <div class="metric-value bad" id="rCurCPO">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly shipping cost</div>
+              <div class="metric-value" id="rCurMo">—</div>
+              <div class="metric-sub" id="rCurMoSub"></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Typical delivery time</div>
+              <div class="metric-value sm" id="rCurDel">—</div>
+            </div>
+            <div class="tag-list">
+              <span class="tag tag--warn">DDU duty risk</span>
+              <span class="tag tag--warn">High per-order cost</span>
+              <span class="tag tag--neutral">Long transit</span>
+            </div>
+          </div>
+
+          <div class="vs-col"><div class="vs-badge">vs</div></div>
+
+          <div class="scenario scenario--eurosor">
+            <div class="scenario-badge">Via EuroSOR EU hub</div>
+            <div class="scenario-name" id="rEurName">Fulfilled from NL hub</div>
+            <div class="metric">
+              <div class="metric-label">Cost per order</div>
+              <div class="metric-value good" id="rEurCPO">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly fulfilment cost</div>
+              <div class="metric-value" id="rEurMo">—</div>
+              <div class="metric-sub" id="rEurMoSub"></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Typical delivery time</div>
+              <div class="metric-value sm">1–3 days</div>
+            </div>
+            <div class="tag-list">
+              <span class="tag tag--ok">DDP — duty included</span>
+              <span class="tag tag--ok">EU-compliant invoicing</span>
+              <span class="tag tag--ok">Fast EU delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="disclaimer">Estimates based on representative carrier and fulfilment benchmarks. Actual rates depend on parcel dimensions, product category, volume commitments, and destination postcode. EuroSOR pricing confirmed at onboarding.</p>
+
+        <!-- LAYER 2: QUALIFY -->
+        <div class="qualify" id="qualify">
+          <hr class="divider" />
+
+          <div class="section-label">Two quick questions</div>
+          <p class="qualify-intro">The numbers above are a starting point. Your actual exposure depends on how you sell and how your EU setup is structured. Answer two questions for a specific diagnostic.</p>
+
+          <div class="field" style="margin-bottom:22px;">
+            <label style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:10px;display:block;">How do you currently sell into the EU?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="pickRadio('channel','website',this)">
+                <input type="radio" name="ch" value="website" />
+                <div>
+                  <div class="radio-label">Own website — Shopify, WooCommerce, or similar</div>
+                  <div class="radio-sub">Direct-to-consumer, you control the storefront</div>
+                </div>
+              </label>
+              <label class="radio-option" onclick="pickRadio('channel','amazon',this)">
+                <input type="radio" name="ch" value="amazon" />
+                <div>
+                  <div class="radio-label">Amazon EU or another marketplace</div>
+                  <div class="radio-sub">FBA, FBM, Bol.com, OTTO, Cdiscount, etc.</div>
+                </div>
+              </label>
+              <label class="radio-option" onclick="pickRadio('channel','b2b',this)">
+                <input type="radio" name="ch" value="b2b" />
+                <div>
+                  <div class="radio-label">B2B — EU retailers or distributors</div>
+                  <div class="radio-sub">Wholesale orders, retail partners</div>
+                </div>
+              </label>
+              <label class="radio-option" onclick="pickRadio('channel','mix',this)">
+                <input type="radio" name="ch" value="mix" />
+                <div><div class="radio-label">A mix of the above</div></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:24px;">
+            <label style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:10px;display:block;">Do you have a local EU entity or VAT registration?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="pickRadio('entity','none',this)">
+                <input type="radio" name="ent" value="none" />
+                <div>
+                  <div class="radio-label">No — nothing set up in the EU</div>
+                  <div class="radio-sub">Shipping direct, no local entity or VAT number</div>
+                </div>
+              </label>
+              <label class="radio-option" onclick="pickRadio('entity','vat',this)">
+                <input type="radio" name="ent" value="vat" />
+                <div>
+                  <div class="radio-label">VAT number in one EU country</div>
+                  <div class="radio-sub">Registered for VAT but no full local entity</div>
+                </div>
+              </label>
+              <label class="radio-option" onclick="pickRadio('entity','entity',this)">
+                <input type="radio" name="ent" value="entity" />
+                <div>
+                  <div class="radio-label">Registered EU company</div>
+                  <div class="radio-sub">Full legal entity in an EU member state</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="inline-error" id="l2Error">Please answer both questions to see your diagnostic.</div>
+          <button class="btn-secondary" onclick="doDiagnose()">Show my EU setup diagnostic →</button>
+        </div>
+
+        <!-- LAYER 2: DIAGNOSTIC -->
+        <div class="diagnostic" id="diagnostic">
+          <hr class="divider" />
+
+          <div class="section-label">Your EU setup diagnostic</div>
+          <div class="diag-intro" id="diagIntro"></div>
+          <div class="gap-list" id="gapList"></div>
+
+          <div class="cta-block">
+            <h3>Get a specific plan for your EU setup</h3>
+            <p>EuroSOR handles seller of record, VAT, customs, responsible person, and local fulfilment as a single service. No EU entity required on your side.</p>
+            <a href="#" onclick="document.getElementById('headerGravityFormModal').classList.add('active');return false;" style="display:inline-block;background:#FF7A1A;color:#ffffff;padding:14px 32px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;font-family:'DM Sans',sans-serif;">Book an intro call with EuroSOR →</a>
+            <div class="cta-trust">No commitment · 30-minute call · Built by the founders of WareIQ (Y Combinator)</div>
+          </div>
+        </div>
+
+      </div><!-- /results -->
+
+    </div><!-- /calc-body -->
+  </div><!-- /calc-shell -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       FAQ SECTION
+       Primary keyword support + long-tail SEO coverage
+       ══════════════════════════════════════════════════════════ -->
+  <section class="faq-section">
+    <h2>Frequently asked questions</h2>
+    <p class="faq-intro">Common questions from brands working through EU shipping costs and market entry structure.</p>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How much does it cost to ship a parcel from the US to Europe?
+          <span class="faq-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1v8M1 5h8" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            Shipping a standard parcel (0.5–1.5 kg) from the US to an EU destination typically costs <strong>€18–€30 per order</strong> at commercial courier rates, depending on carrier, service level, and destination. That compares to <strong>€5–€7 per order</strong> for the same delivery fulfilled from a local EU warehouse in the Netherlands. At 200 orders per month, the difference is roughly €3,000–€5,000 per month in avoidable shipping cost.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          What is DDU shipping and why does it cause problems for EU customers?
+          <span class="faq-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1v8M1 5h8" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <strong>DDU (Delivered Duty Unpaid)</strong> means the buyer is responsible for paying import duty and VAT when their parcel arrives in the EU. For customers ordering from a non-EU brand, this typically means an unexpected payment demanded at the door before they can receive their order. The results are predictable: high parcel refusal rates, elevated returns, customer complaints, and suppressed repeat purchase. For any product under €150 entering the EU, DDU delivery is one of the fastest ways to destroy the post-purchase experience.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          What is the difference between DDP and DDU shipping to Europe?
+          <span class="faq-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1v8M1 5h8" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <strong>DDP (Delivered Duty Paid)</strong> means all import duties and taxes are settled before delivery — the customer pays one price and receives their parcel with no additional charges or surprises. <strong>DDU</strong> puts that burden on the customer at the point of delivery. For EU e-commerce, the practical difference is significant: DDP from a local EU warehouse delivers in 1–3 days with no duty surprise. DDU from an international origin delivers in 10–18 days with a duty demand at the door. DDP consistently produces higher conversion, lower returns, and stronger repeat purchase rates.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Do I need an EU entity to sell products to EU customers?
+          <span class="faq-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1v8M1 5h8" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            You do not need a registered EU company to sell to EU consumers, but you do need two things: an <strong>EU-established responsible person</strong> under GPSR (General Product Safety Regulation) for most physical product categories, and a mechanism for <strong>collecting and remitting EU VAT</strong> on sales. A Seller of Record arrangement like EuroSOR provides both. EuroSOR becomes the named EU seller on your EU transactions, handling VAT, customs, importer of record, and GPSR responsible person obligations — while you retain full control of pricing, marketing, and customer relationships.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          What is a Seller of Record and how does it work for EU market entry?
+          <span class="faq-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1v8M1 5h8" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            A <strong>Seller of Record (SOR)</strong> is a legally established entity that takes on the role of seller in a given market — handling VAT collection and filing, compliant invoicing, import compliance, and consumer law obligations. For brands entering the EU, an SOR like EuroSOR becomes the named seller on EU transactions. Your brand retains full control of pricing, product strategy, marketing, and customer relationships. EuroSOR handles the local legal and compliance layer that would otherwise require you to set up and maintain a separate EU entity, VAT registrations across multiple countries, and a local responsible person arrangement.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How quickly can I move from international shipping to local EU fulfilment?
+          <span class="faq-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1v8M1 5h8" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            Most brands onboarded by EuroSOR are shipping from a Netherlands fulfilment hub within <strong>6–10 weeks</strong> of starting the process. That timeline covers VAT registration, GPSR responsible person designation, initial stock importation into the EU, and integration with the brand's existing Shopify, WooCommerce, or marketplace setup. The critical path item is usually the first stock shipment into the EU warehouse — getting that moving early compresses the overall timeline significantly.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Page footer -->
+  <div class="page-footer">
+    <div class="footer-brand">Euro<span>SOR</span> · WareIQ Europe B.V.</div>
+    <div class="footer-links">
+      <a href="https://eurosor.com" target="_blank">eurosor.com</a>
+      <a href="mailto:harish@eurosor.com">Contact</a>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     CALCULATOR JAVASCRIPT
+     ════════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+
+  // ================================================================
+  // PLACEHOLDER RATE CONSTANTS
+  // ----------------------------------------------------------------
+  // ALL values below are ESTIMATES pending validation with EuroSOR
+  // actual pricing and carrier data. Do not present as precise
+  // quotes to visitors. Replace before going live.
+  // ================================================================
+
+  // International shipping base rate per order (€) at 0.5–1.5 kg baseline
+  // PLACEHOLDER — validate against actual carrier benchmarks
+  var INTL_BASE = {
+    US: 22,
+    IN: 18,
+    GB: 16,
+    KR: 19,
+    CN: 12,
+    AU: 24
+  };
+
+  // Weight band multipliers applied to base rate
+  // PLACEHOLDER — validate with freight rate data
+  var WEIGHT_MULT = {
+    xs: 0.70,   // under 0.5 kg
+    sm: 1.00,   // 0.5–1.5 kg (baseline)
+    md: 1.80,   // 1.5–4 kg
+    lg: 3.20    // 4 kg and above
+  };
+
+  // Local EU fulfilment base rate per order from Netherlands hub (€)
+  // PLACEHOLDER — validate with EuroSOR actual pick-pack-ship pricing
+  var EU_FULFILL = {
+    DE: 5.80,
+    NL: 6.20,
+    FR: 6.00,
+    IT: 6.50,
+    ES: 6.30
+  };
+
+  // International delivery time display strings
+  // PLACEHOLDER — validate against carrier SLAs
+  var INTL_DELIVERY = {
+    US: '12–18 days',
+    IN: '10–18 days',
+    GB: '8–12 days',
+    KR: '10–16 days',
+    CN: '8–14 days',
+    AU: '14–20 days'
+  };
+
+  // ================================================================
+  // Label maps
+  // ================================================================
+  var ORIGIN_LABELS = {
+    US: 'United States', IN: 'India', GB: 'United Kingdom',
+    KR: 'South Korea',   CN: 'China', AU: 'Australia'
+  };
+  var DEST_LABELS = {
+    DE: 'Germany', NL: 'Netherlands', FR: 'France',
+    IT: 'Italy',   ES: 'Spain'
+  };
+
+  // ================================================================
+  // State
+  // ================================================================
+  var sel = { channel: null, entity: null };
+
+  // ================================================================
+  // Helpers
+  // ================================================================
+  function fmt(n)    { return '€' + Math.round(n).toLocaleString('en-GB'); }
+  function fmtD(n)   { return '€' + n.toFixed(2); }
+  function g(id)     { return document.getElementById(id); }
+  function show(id)  { g(id).classList.add('visible'); }
+
+  // ================================================================
+  // Radio selection
+  // ================================================================
+  window.pickRadio = function (type, val, lbl) {
+    var grpId = type === 'channel' ? '[name="ch"]' : '[name="ent"]';
+    document.querySelectorAll(grpId).forEach(function (r) {
+      r.closest('.radio-option').classList.remove('selected');
+    });
+    lbl.classList.add('selected');
+    lbl.querySelector('input').checked = true;
+    sel[type] = val;
+  };
+
+  // ================================================================
+  // LAYER 1 — Calculate
+  // ================================================================
+  window.doCalculate = function () {
+    var vol = parseFloat(g('inVolume').value);
+    var aov = parseFloat(g('inAOV').value);
+    g('l1Error').style.display = 'none';
+
+    if (!vol || vol < 1 || !aov || aov < 1) {
+      g('l1Error').style.display = 'block';
+      return;
+    }
+
+    var origin = g('inOrigin').value;
+    var dest   = g('inDest').value;
+    var wt     = g('inWeight').value;
+
+    var intlCPO  = INTL_BASE[origin] * WEIGHT_MULT[wt];
+    var euCPO    = EU_FULFILL[dest];
+    var intlMo   = intlCPO * vol;
+    var euMo     = euCPO * vol;
+    var saving   = intlMo - euMo;
+    var savePct  = Math.round((saving / intlMo) * 100);
+
+    // Saving banner
+    g('rSavingAmt').textContent  = saving > 0 ? fmt(saving) + '/mo' : 'See breakdown below';
+    g('rSavingSub').textContent  = saving > 0 ? 'estimated monthly saving with local EU fulfilment' : 'Local EU fulfilment cost at this weight band';
+    g('rSavingStats').innerHTML  =
+      '<strong>' + savePct + '%</strong> cost reduction<br>' +
+      '<strong>' + fmtD(intlCPO - euCPO) + '</strong> saved per order<br>' +
+      '<strong>' + fmt(saving * 12) + '</strong> annual saving';
+
+    // Current scenario
+    g('rCurName').textContent  = 'Shipping from ' + ORIGIN_LABELS[origin];
+    g('rCurCPO').textContent   = fmtD(intlCPO);
+    g('rCurMo').textContent    = fmt(intlMo);
+    g('rCurMoSub').textContent = 'for ' + Math.round(vol) + ' orders/mo';
+    g('rCurDel').textContent   = INTL_DELIVERY[origin];
+
+    // EuroSOR scenario
+    g('rEurName').textContent  = 'Fulfilled from NL → ' + DEST_LABELS[dest];
+    g('rEurCPO').textContent   = fmtD(euCPO);
+    g('rEurMo').textContent    = fmt(euMo);
+    g('rEurMoSub').textContent = 'for ' + Math.round(vol) + ' orders/mo';
+
+    // Reveal
+    show('results');
+    show('qualify');
+    g('calcProgress').style.width = '66%';
+
+    setTimeout(function () {
+      g('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
+
+  // ================================================================
+  // LAYER 2 — Diagnose
+  // ================================================================
+  window.doDiagnose = function () {
+    g('l2Error').style.display = 'none';
+    if (!sel.channel || !sel.entity) {
+      g('l2Error').style.display = 'block';
+      return;
+    }
+
+    var ch  = sel.channel;
+    var ent = sel.entity;
+
+    // Intro text
+    var intros = {
+      'website-none':   'You are shipping direct to EU consumers with no EU legal presence. That means you are acting as importer of record for every parcel, your buyers may face unexpected duty bills at delivery, and you have no VAT standing in the EU.',
+      'website-vat':    'You have a VAT number but no EU entity. You have partial compliance — you can invoice with VAT — but you are likely still acting as a non-EU seller of record, which creates GPSR and liability exposure for every product you sell.',
+      'website-entity': 'You have an EU entity, which gives you legal standing. The remaining exposure is typically on fulfilment cost and delivery speed relative to local competitors in your category.',
+      'amazon-none':    'You are selling on Amazon EU without a local EU entity. Amazon requires an EU responsible person and, depending on your categories, product compliance documentation. Your marketplace growth is being capped by delivery speed and compliance standing.',
+      'amazon-vat':     'You have VAT in one country but likely not in all the countries where you generate sales. Amazon EU sales across Germany, France, Italy, and Spain trigger separate VAT thresholds and potential retrospective liability.',
+      'amazon-entity':  'You have an EU entity and are on Amazon EU. Your main levers are fulfilment cost, delivery SLA versus local sellers, and multi-country VAT compliance as sales volume grows.',
+      'b2b-none':       'You are exporting B2B to EU buyers with no EU presence. Your buyers are absorbing the import and compliance risk. That limits the number of EU buyers willing to work with you and caps order sizes.',
+      'b2b-vat':        'You have a VAT registration but B2B into Europe still requires the buyer to handle customs in many cases. A local EU entity or seller-of-record structure unlocks DDP terms and makes you a more attractive supplier.',
+      'b2b-entity':     'You have an EU entity and established B2B relationships. The structural question is whether your fulfilment and invoicing model supports scaling to more EU buyers without adding operational overhead.',
+      'mix-none':       'You are running a mix of channels with no EU entity. Each channel has a different compliance requirement and you are exposed across all of them simultaneously.',
+      'mix-vat':        'You have a VAT number but are running multiple channels. One VAT registration does not cover multi-country marketplace sales, B2B export compliance, and DTC invoicing simultaneously.',
+      'mix-entity':     'You have an EU entity and are selling across multiple channels. The main exposure is whether your current fulfilment and VAT filing structure actually covers all the channels and countries you are operating in.'
+    };
+
+    g('diagIntro').textContent = intros[ch + '-' + ent] || 'Based on your setup, here are the three structural gaps most relevant to your EU operation.';
+
+    // Build gaps
+    var gaps = buildGaps(ch, ent);
+    var html = '';
+    gaps.forEach(function (gap) {
+      var ic = gap.type === 'warn' ? 'gap-icon--warn' : (gap.type === 'amber' ? 'gap-icon--amber' : 'gap-icon--info');
+      html += '<div class="gap">' +
+              '<div class="gap-icon ' + ic + '">' + gap.icon + '</div>' +
+              '<div class="gap-title">' + gap.title + '</div>' +
+              '<div class="gap-body">'  + gap.body  + '</div>' +
+              '</div>';
+    });
+    g('gapList').innerHTML = html;
+
+    show('diagnostic');
+    g('calcProgress').style.width = '100%';
+
+    setTimeout(function () {
+      g('diagnostic').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
+
+  // ================================================================
+  // Gap content library
+  // ================================================================
+  function buildGaps(ch, ent) {
+    var gaps = [];
+
+    // GAP 1: Legal / compliance
+    if (ent === 'none') {
+      gaps.push({ type: 'warn', icon: '⚠️',
+        title: 'No EU seller of record — every order creates legal exposure',
+        body:  'Without an EU entity or seller-of-record arrangement, you are the importer of record on each parcel. GPSR requires a responsible person established in the EU for any product sold to EU consumers. Non-compliance can result in products being pulled from market access without warning.'
+      });
+    } else if (ent === 'vat') {
+      gaps.push({ type: 'amber', icon: '📋',
+        title: 'VAT registration does not cover full seller-of-record obligations',
+        body:  'A VAT number gives you the ability to invoice with local VAT, but does not make you an EU-established seller. GPSR responsible person designation, importer-of-record liability, and EU consumer law obligations each require an EU-established entity or a formally nominated representative.'
+      });
+    } else {
+      gaps.push({ type: 'info', icon: '✓',
+        title: 'EU entity in place — fulfilment structure is the remaining lever',
+        body:  'Having an EU entity clears the legal standing issue. The remaining constraint is typically fulfilment infrastructure: whether you can deliver to your primary EU markets in 2–3 days at a per-order cost that supports competitive pricing and healthy repeat purchase margin.'
+      });
+    }
+
+    // GAP 2: VAT / duty
+    if (ch === 'amazon' && ent !== 'entity') {
+      gaps.push({ type: 'warn', icon: '💶',
+        title: 'Multi-country VAT liability across Amazon EU marketplaces',
+        body:  'Selling on Amazon.de, Amazon.fr, and Amazon.it triggers separate country VAT thresholds. One VAT registration does not cover all three. Retrospective VAT liability from past cross-border sales is one of the most common and costly compliance surprises for non-EU Amazon sellers.'
+      });
+    } else if (ent === 'none') {
+      gaps.push({ type: 'warn', icon: '💶',
+        title: 'DDU delivery is costing you repeat purchases',
+        body:  'Shipping without an EU entity typically means parcels arrive DDU — customers are asked to pay import duty and VAT before they can receive their order. The effect on repeat purchase rates is measurable within 90 days of EU market entry. It also triggers higher return rates and more customer service load per order.'
+      });
+    } else {
+      gaps.push({ type: 'amber', icon: '💶',
+        title: 'VAT complexity scales with order volume and market spread',
+        body:  'As EU order volume grows across multiple countries, so does the filing burden. EU OSS (One Stop Shop) simplifies some cross-border VAT, but it does not remove all country-level obligations. Multi-country marketplace sales and B2B invoicing often require separate filing positions that OSS does not cover.'
+      });
+    }
+
+    // GAP 3: Delivery / repeat purchase
+    if (ch === 'website' || ch === 'mix') {
+      gaps.push({ type: 'amber', icon: '📦',
+        title: 'Long delivery windows are suppressing repeat purchase rate',
+        body:  'EU consumers benchmark delivery against Amazon Prime and local retailers. A 12–18 day window from an international origin reduces repeat purchase probability significantly — particularly for consumable or replenishable products where the rebuy moment arrives before the first order has even been delivered. Local fulfilment from a Netherlands hub reaches 90% of EU in 1–3 days.'
+      });
+    } else if (ch === 'amazon') {
+      gaps.push({ type: 'warn', icon: '📦',
+        title: 'Delivery SLA gap versus FBA competitors in your category',
+        body:  'FBM listings from non-EU origins typically show 7–14 day delivery windows. FBA competitors with EU stock show Prime-eligible next-day or 2-day delivery. In most product categories, Buy Box weighting and search ranking both factor delivery speed. This gap compounds as the category matures and local competition increases.'
+      });
+    } else {
+      gaps.push({ type: 'info', icon: '📦',
+        title: 'B2B buyers increasingly require DDP terms and locally stocked inventory',
+        body:  'EU retail and distributor buyers are under pressure to reduce supply chain complexity. Suppliers who can offer DDP pricing, EU-warehoused stock, and short replenishment lead times command better shelf terms and more consistent order volumes. It also removes the barrier for smaller buyers who cannot absorb customs risk themselves.'
+      });
+    }
+
+    return gaps;
+  }
+
+  // ================================================================
+  // FAQ accordion
+  // ================================================================
+  window.toggleFaq = function (btn) {
+    var answer = btn.nextElementSibling;
+    var isOpen = btn.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-q.open').forEach(function (b) {
+      b.classList.remove('open');
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling.classList.remove('open');
+    });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.classList.add('open');
+    }
+  };
+
+})();
+</script>
+
+</body>
+</html>
